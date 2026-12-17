@@ -1,80 +1,81 @@
-import "./App.css";
-import linkedin from "./assets/linkedin.svg";
-import github from "./assets/github.svg";
-import gmail from "./assets/gmail.svg";
-import karthik from "./assets/karthik.jpeg";
-import education from "./content/education";
-import Cards from "./components/Cards";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-function App() {
+import portrait from './assets/karthik.jpeg'
+
+const github = 'https://github.com/karthikeyakannaiah'
+const linkedin = 'https://www.linkedin.com/in/karthikeya-kannaiah-052176194/'
+const email = 'karthikeya009k@gmail.com'
+
+const projects = [
+  { name: 'The GRID Project', repo: 'The-GRID-Project', category: 'Web application', description: 'A web app with deployment configuration for Netlify.' },
+  { name: 'Praetor ID', repo: 'praetor-id', category: 'Angular', description: 'A frontend project built with Angular 21.' },
+  { name: 'Multithreaded File Processing Server', repo: 'MultiThreadedFileProcessingServer', category: 'Gradle', description: 'A server project exploring concurrent file processing.' },
+]
+
+export default function App() {
   return (
-    <div className="mt-5 p-1 box-border antialiased">
-      <div className="flex flex-col">
-        <div className="mx-auto">
-          <img
-            src={karthik}
-            className="rounded-full max-h-48 border-4 border-black border-dashed p-1"
-            alt="..."
-          ></img>
-        </div>
-        <div className="text-center text-5xl p-2 m-4 hover:underline">
-          Karthikeya Kannaiah
-        </div>
-        <div className="mx-auto bg-slate-900 p-2 w-max rounded-lg drop-shadow-lg flex flex-row">
-          <a href="https://www.linkedin.com/in/karthikeya-kannaiah-052176194/">
-            <img className="m-1" src={linkedin} alt="" />
-          </a>
-          <a href="https://github.com/karthikeyakannaiah">
-            <img className="m-1" src={github} alt="" />
-          </a>
-          <a href="mailto: karthikeya009k@gmail.com">
-            <img className="m-1" src={gmail} alt="" />
-          </a>
-        </div>
-      </div>
-      <div className="m-5 mx-auto bg-black text-white p-5 rounded-lg lg:max-w-4xl">
-        <h3 className="text-3xl text-yellow-400 text-center p-1">About me</h3>
-        <p className="text-center p-2">
-          Self-paced Learner and an Enthusiast in Programming and Web
-          development and worked on projects which have enhanced my skill set. I
-          want to be an Explorer in a rapidly evolving world and technological
-          advancements. I am currently working on Web frameworks based on
-          ReactJS like ViteJS, NextJs etc.., and Programming and Machine
-          Learning.
-        </p>
-      </div>
-      <div className="m-5 mx-auto bg-slate-900 text-white p-5 rounded-lg lg:max-w-4xl">
-        <h3 className="text-3xl text-yellow-400 text-center p-1">Education</h3>
-        <Cards content={education} />
-      </div>
-      <div className="m-5 mx-auto bg-slate-900 text-white p-5 rounded-lg lg:max-w-4xl">
-        <h3 className="text-3xl text-yellow-400 text-center p-1">Projects</h3>
-        <Projects />
-      </div>
-      <div className="m-5 mx-auto text-center bg-white p-5 text-black rounded-lg lg:max-w-4xl">
-        <h3 className="text-3xl text-center p-1">Skills</h3>
-        <Skills />
-        <span className="text-sm text-slate-500">And many more...</span>
-      </div>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="site-header wrap">
+        <a className="monogram" href="#main" aria-label="Karthikeya Kannaiah home">KK</a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
 
-      <div className="m-5 mx-auto text-center bg-black p-5 text-white rounded-lg lg:max-w-4xl">
-        <h3 className="text-3xl text-yellow-400 text-center p-1">Contact</h3>
-        <span className="text-sm text-slate-500">Email</span>
-        <p className="m-3">karthikeya009k@gmail.com</p>
-        <p className="m-3">doctorchaos11@gmail.com</p>
-        <span className="text-sm text-slate-500">Phone</span>
-        <p className="m-3">+91 8179491018</p>
-        <span className="text-sm text-slate-500">Home</span>
-        <div className="m-3">Kurnool, Andhra Pradesh</div>
-        <span className="text-sm text-slate-500">Current</span>
-        <div className="m-3">Koramangala, Bengaluru</div>
-      </div>
-      <div className="m-6 text-xs text-center text-black">
-        @2023 Kaner Projects By Karthikeya Kannaiah.
-      </div>
-    </div>
-  );
+      <main id="main" className="wrap">
+        <section className="hero" aria-labelledby="name">
+          <div>
+            <p className="label">Software development</p>
+            <h1 id="name">Karthikeya<br /><span>Kannaiah.</span></h1>
+            <p className="intro">I build for the web and explore how software works across the interface and the server.</p>
+            <div className="actions">
+              <a className="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+              <a className="button" href={github}>GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div className="portrait"><img src={portrait} alt="Karthikeya Kannaiah" /></div>
+        </section>
+
+        <section id="work" className="section">
+          <div className="section-heading">
+            <h2>Recent work</h2>
+            <a href={github + '?tab=repositories'}>All repositories <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="projects">
+            {projects.map(({ name, repo, category, description }) => (
+              <article key={repo}>
+                <a className="project" href={github + '/' + repo}>
+                  <div className="project-top"><span className="label">{category}</span><span aria-hidden="true">↗</span></div>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="section about">
+          <div>
+            <h2>About me</h2>
+            <p>I’m a computer science graduate interested in frontend development, backend systems, and machine learning. My public work spans React and Angular apps, along with experiments in Java and concurrency.</p>
+          </div>
+          <div className="education">
+            <h3>Education</h3>
+            <p>Jain University<br />B.Tech in Computer Science · 2019–2023</p>
+          </div>
+        </section>
+
+        <section id="contact" className="section contact">
+          <h2>Get in touch</h2>
+          <div className="actions">
+            <a className="button primary" href={'mailto:' + email}>Email me <span aria-hidden="true">↗</span></a>
+            <a className="button" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="wrap">© {new Date().getFullYear()} Karthikeya Kannaiah</footer>
+    </>
+  )
 }
-
-export default App;
